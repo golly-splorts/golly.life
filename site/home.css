@@ -171,12 +171,9 @@ main {
   column-gap: 20px;
 }
 
-.current .block-title { padding-bottom: 10px; }
+.current .block-title { padding-bottom: 10px; border-bottom: 1px solid #fff; }
 
-.current-title {
-  grid-column: span var(--series);
-  border-bottom: 1px solid #fff;
-}
+.current-title { grid-column: span var(--series); }
 
 .new-title { grid-column: span calc(var(--cols) - var(--series)); }
 
