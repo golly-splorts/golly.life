@@ -49,13 +49,15 @@ def render(data):
     series = data["series"]
     latest, earlier = editions[-1], list(reversed(editions[:-1]))
 
+    new = data.get("new", [])
     latest_html = "\n".join(cup_card(expand(s, latest), "feature") for s in series)
+    new_html = "\n".join(cup_card(c, "feature cup-new") for c in new)
 
     # One column per series, newest first: numbered editions, then the unnumbered cups before them.
     columns = [
         [(n, expand(s, n)) for n in earlier] + [("", c) for c in reversed(s.get("before", []))]
         for s in series
-    ]
+    ] + [[] for _ in new]
     rows = []
     for row in zip_longest(*columns):
         numeral = next(n for n, _ in filter(None, row))
@@ -72,6 +74,9 @@ def render(data):
     for key, val in {
         "{{LATEST_NUMERAL}}": escape(latest.upper()),
         "{{LATEST}}": latest_html,
+        "{{NEW}}": new_html,
+        "{{SERIES_COUNT}}": str(len(series)),
+        "{{COLUMN_COUNT}}": str(len(series) + len(new)),
         "{{EARLIER}}": earlier_html,
         "{{TEAM_COLORS}}": escape(" ".join(data.get("team_colors", []))),
     }.items():
@@ -97,6 +102,7 @@ def main():
     print(f"editions: {', '.join(n.upper() for n in data['editions'])}")
     for s in data["series"]:
         print(f"before {s['name'].replace('{N} ', '')}: {', '.join(c['name'] for c in s.get('before', []))}")
+    print(f"new: {', '.join(c['name'] for c in data.get('new', []))}")
 
     outputs = {OUTPUT / "index.html": render(data)}
     for src, dst in STATIC.items():
@@ -111,6 +117,7 @@ def main():
             path.write_text(content)
 
     logos = {s["logo"] for s in data["series"]} | {c["logo"] for s in data["series"] for c in s.get("before", [])}
+    logos |= {c["logo"] for c in data.get("new", [])}
     for src in sorted(logos):
         if not (OUTPUT / src).exists() and not (SITE / src).exists():
             print(f"  missing logo: output/{src}")

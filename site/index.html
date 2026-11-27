@@ -31,16 +31,16 @@
 
 <main id="cups">
 
-  <section class="block">
-    <h2 class="block-title">Current <span class="block-numeral">{{LATEST_NUMERAL}}</span></h2>
-    <div class="latest">
+  <section class="block current" style="--series: {{SERIES_COUNT}}; --cols: {{COLUMN_COUNT}}">
+    <h2 class="block-title current-title">Current <span class="block-numeral">{{LATEST_NUMERAL}}</span></h2>
+    <h2 class="block-title new-title">New</h2>
 {{LATEST}}
-    </div>
+{{NEW}}
   </section>
 
   <section class="block">
     <h2 class="block-title">Past cups</h2>
-    <ol class="editions">
+    <ol class="editions" style="--cols: {{COLUMN_COUNT}}">
 {{EARLIER}}
     </ol>
   </section>

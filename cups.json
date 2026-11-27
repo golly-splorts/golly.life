@@ -5,6 +5,9 @@
     "#e8a0e7", "#697a21", "#ff1717", "#fefe67", "#ef6f6c", "#e7a0e8", "#0dab76"
   ],
   "editions": ["ii", "iii", "iv", "v", "vi", "vii", "viii"],
+  "new": [
+    {"name": "Hex Cup", "host": "hex.golly.life", "logo": "img/hexcup.svg", "accent": "#ff9500"}
+  ],
   "series": [
     {
       "name": "Hellmouth {N} Cup",
