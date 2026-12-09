@@ -163,19 +163,29 @@ main {
 
 .cup:hover .cup-host { color: var(--accent); }
 
-/* latest */
+/* current edition, with new cups in their own columns to the right */
 
-.latest {
+.current {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: 20px;
 }
+
+.current .block-title { padding-bottom: 10px; border-bottom: 1px solid #fff; }
+
+.current-title { grid-column: span var(--series); }
+
+.new-title { grid-column: span calc(var(--cols) - var(--series)); }
 
 .cup-feature {
-  padding: 28px;
-  gap: 24px;
+  flex-direction: column;
+  padding: 28px 20px 24px;
+  gap: 16px;
+  text-align: center;
   border-top: 3px solid var(--accent);
 }
+
+.cup-feature .cup-text { align-items: center; max-width: 100%; }
 
 .cup-feature:hover { transform: translateY(-2px); }
 .cup-feature .cup-logo { width: 96px; height: 96px; }
@@ -209,7 +219,7 @@ main {
 
 .edition-cups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -232,10 +242,27 @@ footer p { margin: 6px 0; }
 
 .statcounter { display: none; }
 
+/* wide screens: numerals hang in the left margin so past cups sit under the current columns */
+@media (min-width: 1240px) {
+  .edition { display: block; position: relative; }
+  .edition-numeral { position: absolute; right: calc(100% + 24px); top: 50%; transform: translateY(-50%); }
+  .edition-cups { column-gap: 20px; }
+}
+
+@media (max-width: 760px) {
+  .current { display: flex; flex-direction: column; gap: 16px; }
+  .current .block-title { margin: 0; }
+  .current .cup-feature { order: 1; flex-direction: row; text-align: left; }
+  .current .cup-feature .cup-text { align-items: flex-start; }
+  .new-title { order: 2; margin-top: 24px !important; }
+  .current .cup-new { order: 3; }
+  .edition-cups { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .cup-empty { display: none; }
+}
+
 @media (max-width: 560px) {
   .hero { height: 220px; }
   .edition { grid-template-columns: 1fr; gap: 8px; }
-  .cup-empty { display: none; }
   .cup-feature { padding: 20px; }
   .cup-feature .cup-logo { width: 72px; height: 72px; }
 }
