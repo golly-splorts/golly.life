@@ -2,9 +2,15 @@
   "team_colors": [
     "#f2c57c", "#a0e7e5", "#00cc44", "#3e92cc", "#f08700", "#b0b0b0", "#bb0000", "#e86215",
     "#d41199", "#e7d7c1", "#ffb627", "#ff66cc", "#9963ab", "#daed20", "#aa8040", "#53917e",
-    "#e8a0e7", "#697a21", "#ff1717", "#fefe67", "#ef6f6c", "#e7a0e8", "#0dab76"
+    "#e8a0e7", "#697a21", "#ff1717", "#fefe67", "#ef6f6c", "#e7a0e8", "#0dab76",
+    "#c77dff", "#ffd166", "#06d6a0", "#8ecae6", "#ef476f", "#ff9f1c", "#f1faee", "#2a9d8f",
+    "#b5e48c", "#5e548e", "#4895ef", "#ffafcc", "#e76f51", "#fdffb6", "#d4a373", "#7209b7",
+    "#e0aaff", "#80b918", "#d00000", "#00b4d8"
   ],
   "editions": ["ii", "iii", "iv", "v", "vi", "vii", "viii"],
+  "new": [
+    {"name": "Hex Cup", "host": "hex.golly.life", "logo": "img/hexcup.svg", "accent": "#ff9500"}
+  ],
   "series": [
     {
       "name": "Hellmouth {N} Cup",
