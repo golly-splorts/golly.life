@@ -5,11 +5,16 @@
     "#e8a0e7", "#697a21", "#ff1717", "#fefe67", "#ef6f6c", "#e7a0e8", "#0dab76",
     "#c77dff", "#ffd166", "#06d6a0", "#8ecae6", "#ef476f", "#ff9f1c", "#f1faee", "#2a9d8f",
     "#b5e48c", "#5e548e", "#4895ef", "#ffafcc", "#e76f51", "#fdffb6", "#d4a373", "#7209b7",
-    "#e0aaff", "#80b918", "#d00000", "#00b4d8"
+    "#e0aaff", "#80b918", "#d00000", "#00b4d8",
+    "#ff0789", "#ff000d", "#ff7855", "#02ccfe", "#ffda03", "#c45508", "#13bbaf", "#b36ff6",
+    "#ffb16d", "#bb3f3f", "#ffffc2", "#ff63e9", "#c6fcff", "#885f01", "#048243", "#2afeb7",
+    "#fff4f2", "#6c7a0e", "#e78ea5", "#33b864", "#0e87cc", "#bf9005", "#8f99fb", "#efc0fe",
+    "#8ffe09", "#9aae07", "#9c6da5"
   ],
   "editions": ["ii", "iii", "iv", "v", "vi", "vii", "viii"],
   "new": [
-    {"name": "Hex Cup", "host": "hex.golly.life", "logo": "img/hexcup.svg", "accent": "#ff9500"}
+    {"name": "Hex Cup", "host": "hex.golly.life", "logo": "img/hexcup.svg", "accent": "#ff9500"},
+    {"name": "Diamond Cup", "host": "diamond.golly.life", "logo": "img/diamondcup.svg", "accent": "#3fe0c5"}
   ],
   "series": [
     {
